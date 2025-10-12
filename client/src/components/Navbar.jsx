@@ -5,7 +5,6 @@ import { GeneralContext } from '../context/GeneralContext';
 
 const Navbar = () => {
 
-
   const userId = localStorage.getItem('userId');
 
   const usertype = localStorage.getItem('usertype');

@@ -1,99 +1,82 @@
-import React, { createContext, useEffect, useState } from 'react';
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import socketIoClient from 'socket.io-client';
+import { createContext, useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 export const GeneralContext = createContext();
 
-const GeneralContextProvider = ({children}) => {
-
-  const WS = 'http://localhost:6001';
-
-  const socket = socketIoClient(WS);
-
-
+const GeneralContextProvider = ({ children }) => {
   const navigate = useNavigate();
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [usertype, setUsertype] = useState('');
- 
-  
-  
-  
-  const login = async () =>{
-    try{
-      const loginInputs = {email, password}
-        await axios.post('http://localhost:6001/login', loginInputs)
-        .then( async (res)=>{
 
-          localStorage.setItem('userId', res.data._id);
-            localStorage.setItem('usertype', res.data.usertype);
-            localStorage.setItem('username', res.data.username);
-            localStorage.setItem('email', res.data.email);
-            if(res.data.usertype === 'freelancer'){
-                navigate('/freelancer');
-            } else if(res.data.usertype === 'client'){
-              navigate('/client');
-            } else if(res.data.usertype === 'admin'){
-                navigate('/admin');
-            }
-          }).catch((err) =>{
-            alert("login failed!!");
-            console.log(err);
-          });
-          
-        }catch(err){
-          console.log(err);
-        }
-      }
-      
-  const inputs = {username, email, usertype, password};
+  // ---------------- LOGIN ----------------
+  const login = async () => {
+    try {
+      const loginInputs = { email, password };
+      const { data } = await axios.post('http://localhost:6001/auth/login', loginInputs);
 
-  const register = async () =>{
-    try{
-        await axios.post('http://localhost:6001/register', inputs)
-        .then( async (res)=>{
-            localStorage.setItem('userId', res.data._id);
-            localStorage.setItem('usertype', res.data.usertype);
-            localStorage.setItem('username', res.data.username);
-            localStorage.setItem('email', res.data.email);
+      localStorage.setItem('userId', data._id);
+      localStorage.setItem('usertype', data.usertype);
+      localStorage.setItem('username', data.username);
+      localStorage.setItem('email', data.email);
 
-            if(res.data.usertype === 'freelancer'){
-              navigate('/freelancer');
-          } else if(res.data.usertype === 'client'){
-            navigate('/client');
-          } else if(res.data.usertype === 'admin'){
-              navigate('/admin');
-          }
- 
-        }).catch((err) =>{
-            alert("registration failed!!");
-            console.log(err);
-        });
-    }catch(err){
-        console.log(err);
+      if (data.usertype === 'freelancer') navigate('/freelancer');
+      else if (data.usertype === 'client') navigate('/client');
+      else if (data.usertype === 'admin') navigate('/admin');
+    } catch (err) {
+      alert('Login failed!!');
+      console.error(err);
     }
-  }
+  };
 
+  // ---------------- REGISTER ----------------
+  const register = async () => {
+    try {
+      const inputs = { username, email, password, usertype };
+      const { data } = await axios.post('http://localhost:6001/auth/register', inputs);
 
-  const logout = async () =>{
-    
+      localStorage.setItem('userId', data._id);
+      localStorage.setItem('usertype', data.usertype);
+      localStorage.setItem('username', data.username);
+      localStorage.setItem('email', data.email);
+
+      if (data.usertype === 'freelancer') navigate('/freelancer');
+      else if (data.usertype === 'client') navigate('/client');
+      else if (data.usertype === 'admin') navigate('/admin');
+    } catch (err) {
+      alert('Registration failed!!');
+      console.error(err);
+    }
+  };
+
+  // ---------------- LOGOUT ----------------
+  const logout = () => {
     localStorage.clear();
-    for (let key in localStorage) {
-      if (localStorage.hasOwnProperty(key)) {
-        localStorage.removeItem(key);
-      }
-    }
-    
     navigate('/');
-  }
-
+  };
 
   return (
-    <GeneralContext.Provider value={{socket, login, register, logout, username, setUsername, email, setEmail, password, setPassword, usertype, setUsertype}} >{children}</GeneralContext.Provider>
-  )
-}
+    <GeneralContext.Provider
+      value={{
+        login,
+        register,
+        logout,
+        username,
+        setUsername,
+        email,
+        setEmail,
+        password,
+        setPassword,
+        usertype,
+        setUsertype
+      }}
+    >
+      {children}
+    </GeneralContext.Provider>
+  );
+};
 
-export default GeneralContextProvider
+export default GeneralContextProvider;

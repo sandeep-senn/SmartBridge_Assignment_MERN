@@ -31,19 +31,12 @@ const ProjectWorking = () => {
     await socket.emit("join-chat-room", {projectId: params['id'], freelancerId: ""});
   }
 
-
-  // useEffect(()=>{
-  //   socket.on("user-joined-room", ()=>{
-  //     console.log("roo", socket.rooms)
-  //   })
-  // },[socket])
-
   useEffect(()=>{
     fetchProject(params['id']);
   },[])
 
   const fetchProject = async(id) =>{
-    await axios.get(`http://localhost:6001/fetch-project/${id}`).then(
+    await axios.get(`http://localhost:6001/fetchProject/${id}`).then(
       (response)=>{
         setProject(response.data);
         setProjectId(response.data._id);
@@ -57,7 +50,7 @@ const ProjectWorking = () => {
 
 
   const handleApproveSubmission = async() =>{
-    await axios.get(`http://localhost:6001/approve-submission/${params['id']}`).then(
+    await axios.get(`http://localhost:6001/approveSubmission/${params['id']}`).then(
       (response)=>{
         fetchProject(params['id']);
         alert("Submission approved!!");
@@ -68,7 +61,7 @@ const ProjectWorking = () => {
   }
 
   const handleRejectSubmission = async() =>{
-    await axios.get(`http://localhost:6001/reject-submission/${params['id']}`).then(
+    await axios.get(`http://localhost:6001/rejectSubmission/${params['id']}`).then(
       (response)=>{
         fetchProject(params['id']);
         alert("Submission rejected!!");
@@ -96,7 +89,7 @@ const ProjectWorking = () => {
 
   const [chats, setChats] = useState();
   const fetchChats = async() =>{
-    await axios.get(`http://localhost:6001/fetch-chats/${params['id']}`).then(
+    await axios.get(`http://localhost:6001/fetchChats/${params['id']}`).then(
       (response) =>{
         setChats(response.data);
       }

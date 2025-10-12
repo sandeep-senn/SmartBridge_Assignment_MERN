@@ -8,7 +8,7 @@ const AllUsers = () => {
   const [users, setUsers] = useState([]);
 
   const fetchUsers = async() =>{
-    await axios.get("http://localhost:6001/fetch-users").then(
+    await axios.get("http://localhost:6001/fetchUsers").then(
       (response)=>{
           setUsers(response.data);
       }

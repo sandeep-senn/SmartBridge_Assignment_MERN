@@ -19,7 +19,7 @@ const Admin = () => {
   },[])
 
   const fetchProjects = async() =>{
-      await axios.get("http://localhost:6001/fetch-projects").then(
+      await axios.get("http://localhost:6001/fetchProjects").then(
         (response)=>{
             setProjectsCount(response.data.length);
             const comPros = response.data.filter((pro)=> pro.status === "Completed");
@@ -31,7 +31,7 @@ const Admin = () => {
   }
 
   const fetchApplications = async() =>{
-    await axios.get("http://localhost:6001/fetch-applications").then(
+    await axios.get("http://localhost:6001/fetchApplications").then(
       (response)=>{
           setApplicationsCount(response.data.length);
       }
@@ -41,7 +41,7 @@ const Admin = () => {
 }
 
 const fetchUsers = async() =>{
-  await axios.get("http://localhost:6001/fetch-users").then(
+  await axios.get("http://localhost:6001/fetchUsers").then(
     (response)=>{
         setUsersCount(response.data.length);
     }
@@ -60,25 +60,25 @@ const fetchUsers = async() =>{
           <div className="home-card">
               <h4>All Projects</h4>
               <p>{projectsCount}</p>
-              <button  onClick={()=> navigate('/admin-projects')}>View projects</button>
+              <button  onClick={()=> navigate('/adminProjects')}>View projects</button>
           </div>
 
           <div className="home-card">
               <h4>Completed projects</h4>
               <p>{completedProsCount}</p>
-              <button  onClick={()=> navigate('/admin-projects')}>View projects</button>
+              <button  onClick={()=> navigate('/adminProjects')}>View projects</button>
           </div>
 
           <div className="home-card">
               <h4>Applications</h4>
               <p>{applicationsCount}</p>
-              <button  onClick={()=> navigate('/admin-applications')}>View Applications</button>
+              <button  onClick={()=> navigate('/adminApplications')}>View Applications</button>
           </div>
 
           <div className="home-card">
               <h4>Users</h4>
               <p>{usersCount}</p>
-              <button  onClick={()=> navigate('/all-users')}>View Users</button>
+              <button  onClick={()=> navigate('/allUsers')}>View Users</button>
           </div>
 
 

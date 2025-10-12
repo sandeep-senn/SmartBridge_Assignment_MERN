@@ -26,29 +26,38 @@ const Freelancer = () => {
     fetchUserData(localStorage.getItem('userId'));
   },[])
 
-  const fetchUserData = async(id) =>{
-      axios.get(`http://localhost:6001/fetch-freelancer/${id}`).then(
-        (response)=>{
-          setFreelancerData(response.data);
-          if(response.data){
-            setFreelancerId(response.data._id);
-            setSkills(response.data.skills);
-            setDescription(response.data.description);
-            setUpdateSkills(response.data.skills);
-            setUpdateDescription(response.data.description);
-          }
-        }
-      )
-  }
+const fetchUserData = async (id) => {
+  try {
+    const response = await axios.get(`http://localhost:6001/freelancer/${id}`);
+    const data = response.data;
 
-  const updateUserData = async() =>{
-    axios.post(`http://localhost:6001/update-freelancer`, {freelancerId, updateSkills: updateSkills, description: updateDescription}).then(
-        (response)=>{
-          fetchUserData();
-          alert("User data updated")
-        }
-      )
+    setFreelancerData(data);
+    if (data) {
+      setFreelancerId(data._id);
+      setSkills(data.skills);
+      setDescription(data.description);
+      setUpdateSkills(data.skills.join(', ')); // ✅ show comma separated
+      setUpdateDescription(data.description);
+    }
+  } catch (err) {
+    console.error('Error fetching freelancer:', err);
   }
+};
+
+const updateUserData = async () => {
+  try {
+    await axios.post(`http://localhost:6001/freelancer/update`, {
+      freelancerId,
+      updateSkills,
+      description: updateDescription,
+    });
+
+    await fetchUserData(freelancerId); // ✅ pass ID
+    alert('User data updated');
+  } catch (err) {
+    console.error('Error updating freelancer:', err);
+  }
+};
 
 
   const [applicationsCount, setApplicationsCount] = useState([]);
@@ -58,7 +67,7 @@ const Freelancer = () => {
   },[])
 
   const fetchApplications = async() =>{
-    await axios.get("http://localhost:6001/fetch-applications").then(
+    await axios.get("http://localhost:6001/fetchApplications").then(
       (response)=>{
         setApplicationsCount(response.data.filter((application)=> application.freelancerId === localStorage.getItem('userId')));
         console.log(response.data);

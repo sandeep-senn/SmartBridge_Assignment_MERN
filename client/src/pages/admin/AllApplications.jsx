@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react'
 import '../../styles/admin/allApplications.css'
 import axios from 'axios'
 
-{/* <h5><b>Freelancer Id: </b> {application.budget}</h5> */}
-
 const AllApplications = () => {
 
   const [applications, setApplications] = useState([]);
@@ -13,7 +11,7 @@ const AllApplications = () => {
   },[])
 
   const fetchApplications = async() =>{
-    await axios.get("http://localhost:6001/fetch-applications").then(
+    await axios.get("http://localhost:6001/fetchApplications").then(
       (response)=>{
         setApplications(response.data.reverse());
         console.log(response.data);
