@@ -17,7 +17,7 @@ router.get('/:id', fetchProject);
 router.get('/', fetchProjects);
 
 // Create new project
-router.post('/new', createProject);
+router.post('/create', createProject);
 
 // Submit project
 router.post('/submit', submitProject);

@@ -16,7 +16,7 @@ const Client = () => {
   },[])
 
   const fetchProjects = async()=>{
-    await axios.get('http://localhost:6001/fetchProjects').then(
+    await axios.get('http://localhost:6001/project/fetchProjects').then(
       (response)=>{
           let pros = response.data.filter(pro => pro.clientId === localStorage.getItem('userId'));
           setProjects(pros);
@@ -63,7 +63,7 @@ const Client = () => {
 
         {
           displayProjects.map((project)=>(
-            <div className="listed-project" key={project._id} onClick={()=> navigate(`/client-project/${project._id}`)}>
+            <div className="listed-project" key={project._id} onClick={()=> navigate(`/clientProject/${project._id}`)}>
               <div className='listed-project-head'>
                   <h3>{project.title}</h3>
                   <p>{String(project.postedDate).slice(0,25)}</p>
